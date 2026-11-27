@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Second Brain — knowledge systems for GTM and product work · Anastasia Borisova</title>
+<meta name="description" content="How I build knowledge bases that people and AI agents share: why context decides the output, the entity model for go-to-market, three systems at three stages, and how to work with me.">
+<link rel="canonical" href="https://anastasiaborisova.pro/second-brain/">
+<meta property="og:title" content="Agents are only as good as their context — Second Brain">
+<meta property="og:description" content="Knowledge systems for GTM and product work: why context, the entity model, three systems at three stages, and how to work with me.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://anastasiaborisova.pro/second-brain/">
+<meta property="og:site_name" content="Anastasia Borisova">
+<meta property="og:image" content="https://anastasiaborisova.pro/assets/og-image.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Agents are only as good as their context — Second Brain">
+<meta name="twitter:description" content="Knowledge systems for GTM and product work, and how to work with me.">
+<meta name="twitter:image" content="https://anastasiaborisova.pro/assets/og-image.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23000'/%3E%3Ctext x='32' y='44' font-family='Menlo,monospace' font-size='34' font-weight='500' fill='%23fff' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=20261127d">
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="/" class="brand"><span class="mk">A</span>Anastasia Borisova</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="/#work">Work</a>
+      <a href="/#writing">Writing</a>
+      <a href="/second-brain/" class="active">Second Brain</a>
+      <a href="/#about">About</a>
+      <a href="#working-with-me" class="nav-cta">Work with me</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<a id="top"></a>
+<section class="hero page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Second brain · knowledge systems for GTM and product work</span>
+    <h1 class="hero-title">Agents are only as good as <span class="cont">their context.</span></h1>
+    <p class="hero-sub">Same model, same tools. What decides the output is the knowledge underneath: who you sell to, what you decided and why, what is true today. I build that layer so people and agents work from the same records. For my own work, for the agents that run my product, and now for its go-to-market.</p>
+  </div>
+</section>
+
+<!-- ===================== WHY ===================== -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">Why it matters</div>
+      <h2 class="sec-title">Same model, same tools, different output</h2>
+      <p class="sec-intro">Most teams upgrade the model and add tools. The output still sounds like anyone's, because the context is whatever happened to be in the chat window.</p>
+    </div>
+    <div class="reveal">
+      <div class="ctx">
+        <div class="lab">Model</div><div class="lab">Tools</div><div class="lab">Context</div><div class="lab">Output</div>
+      </div>
+      <div class="ctx">
+        <div data-col="Model" class="cell"><b>Same</b>Frontier model, latest version.</div>
+        <div data-col="Tools" class="cell"><b>Same</b>Search, CRM, docs, code, mail.</div>
+        <div data-col="Context" class="cell"><b>Whatever is at hand</b>An old deck, chat memory, a sheet nobody updated, notes in someone's head.</div>
+        <div data-col="Output" class="cell out"><b>Plausible and generic</b>Could have been written for any company. Wrong in the details that matter.</div>
+      </div>
+      <div class="ctx">
+        <div data-col="Model" class="cell"><b>Same</b>Frontier model, latest version.</div>
+        <div data-col="Tools" class="cell"><b>Same</b>Search, CRM, docs, code, mail.</div>
+        <div data-col="Context" class="cell key"><b>Your knowledge base</b>Segments, offers, decisions and numbers as linked records, each with a source and a date, kept current.</div>
+        <div data-col="Output" class="cell out good"><b>Specific and defensible</b>Right customer, right reason, your numbers. Anyone can check where a claim came from.</div>
+      </div>
+      <p class="ctx-note">The model and the tools are interchangeable. The context is what compounds, and it is the part nobody sells you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHAT IT IS BUILT ON ===================== -->
+<section id="model">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">What it is built on</div>
+      <h2 class="sec-title">Eleven entity types and three rules</h2>
+      <p class="sec-intro">A GTM second brain is a small set of record types, the links between them, and rules that keep it trustworthy. The set varies with how you sell. This is the one I'm using for Neirochat.</p>
+    </div>
+    <div class="entities reveal">
+      <div class="ecol">
+        <h4>Market <span>who</span></h4>
+        <div class="ent"><div class="r"><b>Segments</b><span>who we sell to</span></div></div>
+        <div class="ent"><div class="r"><b>Personas</b><span>who buys</span></div></div>
+        <div class="ent"><div class="r"><b>Competitors</b><span>who else</span></div></div>
+        <div class="ent"><div class="r"><b>Alternatives</b><span>what they do instead</span></div></div>
+      </div>
+      <div class="ecol">
+        <h4>Message <span>what</span></h4>
+        <div class="ent"><div class="r"><b>Offerings</b><span>what we sell</span></div></div>
+        <div class="ent"><div class="r"><b>Use cases</b><span>what it's for</span></div></div>
+        <div class="ent"><div class="r"><b>Value props</b><span>why us</span></div></div>
+        <div class="ent"><div class="r"><b>References</b><span>who proves it</span></div></div>
+      </div>
+      <div class="ecol">
+        <h4>Motion <span>how</span></h4>
+        <div class="ent"><div class="r"><b>Playbooks</b><span>how we run it</span></div></div>
+        <div class="ent"><div class="r"><b>Buying triggers</b><span>when they buy</span></div></div>
+        <div class="ent"><div class="r"><b>Signals</b><span>how we spot it</span></div></div>
+        <div class="ent open"><div class="r"><b>Whatever is unique to your GTM</b><span>open</span></div></div>
+      </div>
+    </div>
+    <div class="rules reveal">
+      <div class="rule"><div class="n">RULE 01</div><b>One fact, one place</b><p>A number or a decision lives in exactly one record. Everything else links to it. Copies drift; links don't.</p></div>
+      <div class="rule"><div class="n">RULE 02</div><b>Every claim has a source and a date</b><p>Facts, estimates and "no information" are labelled. An agent that can't name the source says so instead of guessing.</p></div>
+      <div class="rule"><div class="n">RULE 03</div><b>Agents propose, a human approves</b><p>Agents read the records, draft and flag. Nothing is sent, published or changed without one explicit yes. That gate is what makes the rest safe to automate.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== THREE SYSTEMS ===================== -->
+<section id="systems">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">In practice</div>
+      <h2 class="sec-title">Three systems, three stages</h2>
+      <p class="sec-intro">Two are running: one runs me, one runs my product. The third is being built right now, and I'm documenting the build as it happens instead of presenting it as finished.</p>
+    </div>
+    <div class="systems reveal">
+      <article class="sys">
+        <div class="head"><h3>Personal second brain</h3><span class="badge run">Running</span></div>
+        <span class="since">Daily since September 2026 · plain text in git</span>
+        <p>A chief of staff and a career coach on a few hundred markdown files. A morning brief reads calendar, mail and pipeline and says what matters and what is stuck. An evening debrief files the day. A wiki with sources and dates, a lint for contradictions, a contract test before every commit.</p>
+        <div class="fx"><b>Effect</b>Context stopped living in chat threads. Nothing waits silently: stuck items surface by threshold, and once a week the agent proposes its own edits for me to approve.</div>
+      </article>
+      <article class="sys">
+        <div class="head"><h3>Agents as colleagues</h3><span class="badge run">Running</span></div>
+        <span class="since">Neirochat · 2026 · ops, development and GTM run by agents on one knowledge base</span>
+        <p>Neirochat is a three-person AI SaaS where the next colleagues are agents. They read one knowledge base: a guide, a runbook, forty specs written before code, decision records and a wiki. On it they review the search-ads account and grade what they find, research and publish SEO articles end to end, check ad creatives, and turn specs into deployed features. They work like colleagues because they know what a colleague knows: the product, the decisions, and why.</p>
+        <div class="fx"><b>Effect</b>Development, operations and go-to-market that would take a team run with my sign-off alone: an article in ten minutes of my time, the weekly ad review arriving graded with a suggested action, a spec becoming a feature in hours.</div>
+      </article>
+      <article class="sys now">
+        <div class="head"><h3>GTM second brain</h3><span class="badge build">Building now</span></div>
+        <span class="since">Neirochat · started November 2026 · built in public</span>
+        <p>The gap is go-to-market. Offers, use cases and playbooks exist because the product needed them. Segments, personas, competitors and buying triggers live in my head and in scattered analyses, which is exactly the context agents lack when they write an ad or an outreach note. So the next build is the eleven entity types above, as linked records.</p>
+        <div class="fx"><b>Where it is</b>First pass: sourcing the public footprint and structuring the first entities. No effect to report yet. Progress goes to <a href="https://stacyproduct.substack.com/" target="_blank" rel="noopener" class="em">Substack</a>, numbers included once there are numbers.</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WORKING WITH ME ===================== -->
+<section id="working-with-me">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">Working with me</div>
+      <h2 class="sec-title">Knowledge systems I build for others</h2>
+      <p class="sec-intro">I take a limited number of advisory engagements alongside product leadership work. Three shapes come up most often.</p>
+    </div>
+    <div class="offer reveal">
+      <div class="pr"><div class="n">GTM teams</div><h4>A GTM second brain</h4><p>Segments, personas, competitors, offers, playbooks and signals as linked records your people and your agents share, handed over with the routines that keep it current.</p></div>
+      <div class="pr"><div class="n">Product teams</div><h4>A product decision base</h4><p>Specs before code, decision records with context and review triggers, a runbook agents can execute from. Context that survives a reorg and onboards the next PM, or the next agent, in a day.</p></div>
+      <div class="pr"><div class="n">Founders and leaders</div><h4>A personal second brain</h4><p>A chief-of-staff setup on plain text: daily brief and debrief, a tested contract, agents that propose and never send. Yours, in your files, with no vendor between you and your notes.</p></div>
+    </div>
+    <div class="offer-note reveal">
+      <b>How an engagement goes.</b> A two-hour audit of what you have and where context leaks. Then two to four weeks to a first version: entity model, first pass from public and internal sources, interviews with the team, one agent running on it. You own every file. If you only want the audit and a plan, that is also a fine outcome.
+    </div>
+    <div class="hero-actions reveal" style="margin:0">
+      <a href="mailto:anastasia.batareykina@gmail.com?subject=Knowledge%20system%20engagement" class="btn btn-primary">Discuss an engagement</a>
+      <a href="https://www.linkedin.com/in/anastasiaborisovad/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+      <a href="https://stacyproduct.substack.com/" target="_blank" rel="noopener" class="btn btn-ghost">Follow the build</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Anastasia Borisova · Madrid, Spain · Product leader · AI-native SaaS · <a href="/">Home</a></div>
+</footer>
+
+<script>
+  var burger=document.getElementById('burger'), links=document.getElementById('navLinks');
+  burger.addEventListener('click',function(){links.classList.toggle('open')});
+  links.addEventListener('click',function(e){if(e.target.tagName==='A')links.classList.remove('open')});
+  var rObs=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('visible');rObs.unobserve(en.target);}});},{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(function(el){rObs.observe(el)});
+</script>
+</body>
+</html>
