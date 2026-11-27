@@ -204,6 +204,9 @@ footer a{text-decoration:underline;text-decoration-color:var(--accent);text-unde
 /* ---------- SECOND BRAIN PAGE ---------- */
 .page-hero{padding:88px 0 56px}
 .page-hero .hero-sub{margin-bottom:0}
+.sb-hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.sb-ill-wrap{justify-self:end;width:100%;max-width:560px}
+.sb-ill{width:100%;height:auto;display:block}
 .ctx{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
 .ctx .lab{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 2px 4px}
 .cell{border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;font-size:14px;color:var(--muted);line-height:1.45;min-height:112px;background:#fff}
@@ -273,6 +276,8 @@ footer a{text-decoration:underline;text-decoration-color:var(--accent);text-unde
   .nav-links .nav-cta{margin:10px 24px;width:auto}
   .burger{display:block}
   .sb-teaser{grid-template-columns:1fr;gap:28px}
+  .sb-hero-grid{grid-template-columns:1fr;gap:32px}
+  .sb-ill-wrap{justify-self:start}
   .band .graph{right:-40%;width:160vw;opacity:.35;top:auto;bottom:-20%;transform:none}
   .ctx{grid-template-columns:1fr 1fr}
   .cell{min-height:0}
