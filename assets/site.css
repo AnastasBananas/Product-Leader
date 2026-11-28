@@ -35,7 +35,7 @@
   --sans:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{background:var(--canvas);color:var(--iron);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--lavender);color:var(--ink)}
@@ -55,6 +55,7 @@ header.nav{position:sticky;top:0;z-index:50;padding:12px 16px 0;background:linea
 .nav-links a:not(.nav-cta).active{color:var(--indigo)}
 .nav-links a:not(.nav-cta).active::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1.5px;background:var(--indigo)}
 .nav-cta{font-size:14px;font-weight:500;color:var(--ink)!important;padding:6px 12px 6px 14px;display:inline-flex;align-items:center;gap:6px}
+.nav-links a.nav-cta{padding:6px 14px}
 .nav-cta::after{background:rgba(255,255,255,.92);border:1.5px solid var(--soft-violet)}
 .nav-cta:hover::after{border-color:var(--indigo);background:#fff}
 .burger{display:none;background:none;border:1px solid var(--mist);border-radius:var(--r-sm);color:var(--ink);cursor:pointer;font-size:17px;width:38px;height:34px;line-height:1}
@@ -121,6 +122,10 @@ section + section::before{display:none}
 .lg img.ic{height:18px}
 .lg img.wordmark{height:22px}
 .lg img.wordmark.thin{height:15px;filter:none;opacity:.6}
+a.lg{transition:color .15s}
+a.lg img{transition:filter .2s,opacity .2s}
+a.lg:hover{color:var(--ink)}
+a.lg:hover img{filter:none;opacity:1}
 
 /* ---------- CASE CARD ---------- */
 .case{position:relative;background:var(--card);border:1px solid var(--cloud);border-radius:var(--r-xl);padding:40px;margin-bottom:20px;box-shadow:var(--shadow-soft);transition:box-shadow .2s,transform .2s}
@@ -219,6 +224,10 @@ section.band{background:var(--fog);border-top:1px solid var(--cloud);border-bott
 .badge.build::before{background:var(--amber)}
 
 /* ---------- CONTACT / FOOTER ---------- */
+/* Same faint grid as the hero, centred on the contact block */
+#contact{position:relative;overflow:hidden}
+#contact::before{content:"";display:block;position:absolute;inset:0;background-image:linear-gradient(var(--cloud) 1px,transparent 1px),linear-gradient(90deg,var(--cloud) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 60% 75% at 50% 50%,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse 60% 75% at 50% 50%,#000 30%,transparent 85%);pointer-events:none;z-index:0}
+#contact>.wrap{position:relative;z-index:1}
 .contact{text-align:center;padding:96px 0}
 .contact h2{font-family:var(--serif);font-size:clamp(34px,4.6vw,56px);font-weight:500;letter-spacing:-.03em;color:var(--ink);margin-bottom:14px;line-height:1.05}
 .contact h2 .grad{font-style:italic;font-weight:400;color:var(--violet)}
@@ -310,6 +319,7 @@ footer a:hover{text-decoration:underline}
   .nav-links a{padding:13px 20px;width:100%}
   .nav-links a:not(.nav-cta).active::after{display:none}
   .nav-links .nav-cta{margin:8px 16px;width:auto;justify-content:center}
+  .nav-links a.nav-cta{padding:11px 20px}
   .burger{display:block}
   .sb-teaser,.sb-hero-grid{grid-template-columns:1fr;gap:32px}
   .band .graph{right:-35%;width:150vw;opacity:.35;top:auto;bottom:-18%;transform:none}
