@@ -1,6 +1,6 @@
 /* anastasiaborisova.pro — style system: polaroids on a designer's working wall
    light #fafafa canvas with a faint grid, white cards (16px, soft shadow),
-   6px buttons/tags/images, serif display (Fraunces) + Inter for UI,
+   pill buttons with a soft glow behind the primary action, 6px tags/images, serif display (Fraunces) + Inter for UI,
    violet for links/lines/accents, lavender fill for the primary action,
    green only for live status dots. */
 :root{
@@ -23,7 +23,9 @@
   --periwinkle:#c6d2ff;
   --green:#00c950;
   --amber:#f59e0b;
-  --r-sm:6px; --r-md:12px; --r-lg:16px; --r-xl:24px;
+  --r-sm:6px; --r-md:12px; --r-lg:16px; --r-xl:24px; --r-pill:9999px;
+  --glow-rose:oklch(.645 .246 16.439);
+  --glow-violet:oklch(.585 .233 277.117);
   --shadow:rgba(0,0,0,.1) 0 10px 15px -3px, rgba(0,0,0,.1) 0 4px 6px -4px;
   --shadow-soft:rgba(0,0,0,.06) 0 10px 15px -3px, rgba(0,0,0,.06) 0 4px 6px -4px;
   --shadow-nav:rgba(0,0,0,.08) 0 2px 8px 0;
@@ -52,8 +54,9 @@ header.nav{position:sticky;top:0;z-index:50;padding:12px 16px 0;background:linea
 .nav-links a:not(.nav-cta):hover{color:var(--indigo)}
 .nav-links a:not(.nav-cta).active{color:var(--indigo)}
 .nav-links a:not(.nav-cta).active::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1.5px;background:var(--indigo)}
-.nav-cta{font-size:14px;font-weight:500;color:var(--ink)!important;background:transparent;border:1.5px solid var(--soft-violet);padding:6px 14px;border-radius:var(--r-sm);display:inline-flex;align-items:center;gap:6px;transition:border-color .15s,background .15s}
-.nav-cta:hover{border-color:var(--indigo);background:rgba(215,222,253,.3)}
+.nav-cta{font-size:14px;font-weight:500;color:var(--ink)!important;padding:6px 12px 6px 14px;display:inline-flex;align-items:center;gap:6px}
+.nav-cta::after{background:rgba(255,255,255,.92);border:1.5px solid var(--soft-violet)}
+.nav-cta:hover::after{border-color:var(--indigo);background:#fff}
 .burger{display:none;background:none;border:1px solid var(--mist);border-radius:var(--r-sm);color:var(--ink);cursor:pointer;font-size:17px;width:38px;height:34px;line-height:1}
 
 /* ---------- TYPE ---------- */
@@ -69,11 +72,24 @@ h1.hero-title .grad,h1.hero-title .cont{font-style:italic;font-weight:400;color:
 
 /* ---------- BUTTONS ---------- */
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:56px}
-.btn{font-family:var(--sans);font-size:14px;font-weight:500;padding:9px 18px;border-radius:var(--r-sm);display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:1.5px solid transparent;transition:border-color .15s,background .15s,box-shadow .15s;white-space:nowrap;color:var(--ink)}
-.btn-primary{background:var(--lavender);color:var(--ink);box-shadow:0 0 0 2px var(--canvas),0 0 0 3.5px var(--soft-violet)}
-.btn-primary:hover{background:var(--periwinkle)}
-.btn-ghost{background:transparent;border-color:var(--soft-violet)}
+.btn{font-family:var(--sans);font-size:14px;font-weight:500;padding:9px 18px;border-radius:var(--r-pill);display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:1.5px solid transparent;transition:border-color .15s,background .15s;white-space:nowrap;color:var(--ink)}
+.btn-ghost{background:rgba(255,255,255,.6);border-color:var(--soft-violet)}
 .btn-ghost:hover{border-color:var(--indigo);background:rgba(215,222,253,.3)}
+/* Primary action: lavender pill with Fuser's "backglow", a blurred rose-to-violet
+   layer that drifts behind the button. The fill sits on ::after so the glow
+   (::before) can stay behind it inside the button's own stacking context. */
+.btn-primary,.nav-cta{position:relative;isolation:isolate;border-radius:var(--r-pill);background:none;border-color:transparent}
+.btn-primary::before,.nav-cta::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;background:linear-gradient(to left bottom,var(--glow-rose),var(--glow-violet));filter:blur(12px);opacity:.5;transition:opacity .3s,filter .3s;animation:backglow 14s ease-in-out infinite alternate}
+.btn-primary::after,.nav-cta::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;transition:background .15s,border-color .15s}
+.btn-primary::after{background:var(--lavender);border:1px solid var(--soft-violet)}
+.btn-primary:hover::after{background:var(--periwinkle)}
+.btn-primary:hover::before,.nav-cta:hover::before{opacity:.8;filter:blur(14px)}
+@keyframes backglow{
+  0%{transform:translate(-4px,2px) rotate(-2deg) scale(1);border-radius:40% 60% 55% 45%/55% 45% 60% 40%}
+  33%{transform:translate(3px,-2px) rotate(1.5deg) scale(1.04)}
+  66%{transform:translate(-2px,3px) rotate(-1deg) scale(.98);border-radius:60% 40% 45% 55%/45% 60% 40% 55%}
+  100%{transform:translate(4px,-1px) rotate(2deg) scale(1.03);border-radius:50%}
+}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;padding:80px 0 72px;overflow:hidden}
@@ -103,11 +119,18 @@ section + section::before{display:none}
 .lg{display:inline-flex;align-items:center;gap:8px;color:var(--slate);font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1}
 .lg img{height:20px;width:auto;display:block;filter:grayscale(1) brightness(.55);opacity:.85}
 .lg img.ic{height:18px}
+.lg img.wordmark{height:22px}
+.lg img.wordmark.thin{height:15px;filter:none;opacity:.6}
 
 /* ---------- CASE CARD ---------- */
 .case{position:relative;background:var(--card);border:1px solid var(--cloud);border-radius:var(--r-xl);padding:40px;margin-bottom:20px;box-shadow:var(--shadow-soft);transition:box-shadow .2s,transform .2s}
 .case:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
 .case.flagship{border-color:var(--soft-violet)}
+/* Brand wash: each case card carries its company's colours (--b1, --b2) as a
+   mild gradient, plus a faint oversized brand mark (--mark) in the corner. */
+.case{overflow:hidden;isolation:isolate;--mark:none}
+.case::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 520px at 100% 0%,color-mix(in oklab,var(--b1,transparent) 17%,transparent),transparent 75%),radial-gradient(60% 420px at 80% 100%,color-mix(in oklab,var(--b2,transparent) 14%,transparent),transparent 72%)}
+.case::after{content:"";position:absolute;right:-40px;bottom:-50px;width:300px;height:300px;z-index:-1;pointer-events:none;background:var(--mark) no-repeat center/contain;opacity:.1;transform:rotate(-12deg)}
 .case .idx{position:absolute;top:30px;right:32px;font-size:13px;font-weight:500;color:var(--steel)}
 .case-tag{display:inline-flex;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--deep-indigo);background:var(--lavender);border-radius:var(--r-sm);padding:4px 9px;margin-bottom:16px}
 .case h3{font-family:var(--serif);font-size:clamp(24px,2.8vw,32px);font-weight:500;letter-spacing:-.025em;line-height:1.15;color:var(--ink);margin-bottom:10px;max-width:30ch}
@@ -266,7 +289,7 @@ footer a:hover{text-decoration:underline}
 .reveal{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
 .reveal.visible{opacity:1;transform:none}
 .post.reveal.visible:nth-child(3n+1){transform:rotate(-.6deg)}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.btn-primary::before,.nav-cta::before{animation:none}html{scroll-behavior:auto}}
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width:880px){
@@ -278,6 +301,7 @@ footer a:hover{text-decoration:underline}
   .grid2,.earlier,.skills-grid,.posts,.entities,.rules,.systems,.offer,.vs{grid-template-columns:1fr}
   .post,.post:nth-child(3n+1),.post:nth-child(3n+3){transform:none}
   .case{padding:26px;border-radius:var(--r-lg)}
+  .case::after{width:150px;height:150px;right:-24px;bottom:-28px}
   .case .idx{top:22px;right:22px}
   section{padding:72px 0}
   header.nav{padding:8px 12px 0}
