@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261209acc4">
+<link rel="stylesheet" href="/assets/site.css?v=20261209acc5">
 </head>
 <body>
 <div id="progress"></div>
@@ -591,8 +591,8 @@
     c.classList.toggle('open',open);
     var b=c.querySelector('.case-toggle');
     b.setAttribute('aria-expanded',open?'true':'false');
-    var m=c.classList.contains('mini');
-    b.querySelector('span').textContent=open?(m?'Hide':'Hide case'):(m?'Read more':'Read case');
+    var t=open?'Hide':'Read more';
+    b.setAttribute('aria-label',t); b.setAttribute('title',t);
   }
   function openCase(c,open){
     if(accMq.matches)cases.forEach(function(o){if(o!==c)setCase(o,false)});
@@ -604,11 +604,11 @@
   }
   cases.forEach(function(c){
     var h=c.querySelector('h3, h4'), b=document.createElement('button');
-    b.type='button'; b.className='btn btn-ghost case-toggle';
-    b.innerHTML='<span>Read case</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    (c.querySelector('.role')||h).insertAdjacentElement('afterend',b);
+    b.type='button'; b.className='case-toggle';
+    b.innerHTML='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    h.appendChild(b);
     c.classList.add('acc'); setCase(c,!accMq.matches);
-    b.addEventListener('click',function(){openCase(c,!c.classList.contains('open'))});
+    b.addEventListener('click',function(e){e.stopPropagation();openCase(c,!c.classList.contains('open'))});
     h.addEventListener('click',function(){openCase(c,!c.classList.contains('open'))});
   });
   function openFromHash(hash){

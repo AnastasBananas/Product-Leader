@@ -141,12 +141,11 @@ a.lg:hover img{filter:none;opacity:1}
 .case h3{font-family:var(--serif);font-size:clamp(24px,2.8vw,32px);font-weight:500;letter-spacing:-.025em;line-height:1.15;color:var(--ink);margin-bottom:10px;max-width:30ch}
 .case .tagline{color:var(--slate);font-size:16px;margin-bottom:22px;max-width:var(--measure)}
 .acc h3,.acc h4{cursor:pointer}
-.case.acc:not(.open)>:not(.idx):not(.case-tag):not(h3):not(.case-toggle){display:none}
-.case.acc .case-toggle{margin:6px 0 0;padding:8px 16px}
-.case.acc.open .case-toggle{margin:4px 0 20px}
-.mini.acc:not(.open)>:not(h4):not(.role):not(.case-toggle){display:none}
-.mini.acc .case-toggle{margin:0;padding:6px 14px;font-size:13px}
-.mini.acc.open .case-toggle{margin:0 0 14px}
+.case.acc:not(.open)>:not(.idx):not(.case-tag):not(h3){display:none}
+.mini.acc:not(.open)>:not(h4):not(.role){display:none}
+.case-toggle{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:26px;height:26px;margin-left:10px;border-radius:50%;border:1px solid var(--soft-violet);background:rgba(255,255,255,.7);color:var(--indigo);cursor:pointer;padding:0;transition:border-color .15s,background .15s}
+.case-toggle:hover{border-color:var(--indigo);background:var(--lavender)}
+.mini .case-toggle{width:22px;height:22px;margin-left:8px}
 .case-toggle svg{transition:transform .2s}
 .acc.open .case-toggle svg{transform:rotate(180deg)}
 .grid2 .acc:not(.open),.earlier .acc:not(.open){align-self:start}
