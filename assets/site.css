@@ -316,9 +316,13 @@ footer a:hover{text-decoration:underline}
   .case.acc:not(.open)>:not(.idx):not(.case-tag):not(h3):not(.case-toggle){display:none}
   .case.acc h3{cursor:pointer}
   .case.acc .case-toggle{display:inline-flex;margin:6px 0 0;padding:8px 16px}
+  .mini.acc:not(.open)>:not(h4):not(.role):not(.case-toggle){display:none}
+  .mini.acc h4{cursor:pointer}
+  .mini.acc .case-toggle{display:inline-flex;margin:0;padding:6px 14px;font-size:13px}
+  .mini.acc.open .case-toggle{margin:0 0 14px}
   .case.acc.open .case-toggle{margin:4px 0 20px}
   .case-toggle svg{transition:transform .2s}
-  .case.acc.open .case-toggle svg{transform:rotate(180deg)}
+  .acc.open .case-toggle svg{transform:rotate(180deg)}
   section{padding:72px 0}
   header.nav{padding:8px 12px 0}
   .nav-links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--card);border:1px solid var(--mist);border-radius:var(--r-md);box-shadow:var(--shadow);padding:8px 0;align-items:stretch}
