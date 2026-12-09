@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261130edu">
+<link rel="stylesheet" href="/assets/site.css?v=20261209acc">
 </head>
 <body>
 <div id="progress"></div>
@@ -582,6 +582,42 @@
   var burger=document.getElementById('burger'), links=document.getElementById('navLinks');
   burger.addEventListener('click',function(){links.classList.toggle('open')});
   links.addEventListener('click',function(e){if(e.target.tagName==='A')links.classList.remove('open')});
+
+  // Case studies: collapsed accordion on mobile, one open at a time
+  var accMq=window.matchMedia('(max-width:880px)');
+  var cases=[].slice.call(document.querySelectorAll('#work .case'));
+  function setCase(c,open){
+    c.classList.toggle('open',open);
+    var b=c.querySelector('.case-toggle');
+    b.setAttribute('aria-expanded',open?'true':'false');
+    b.querySelector('span').textContent=open?'Hide case':'Read case';
+  }
+  function openCase(c,open){
+    cases.forEach(function(o){if(o!==c)setCase(o,false)});
+    setCase(c,open);
+    if(open&&accMq.matches){
+      var top=c.getBoundingClientRect().top;
+      if(top<70||top>window.innerHeight*.5)c.scrollIntoView({block:'start'});
+    }
+  }
+  cases.forEach(function(c){
+    var h=c.querySelector('h3'), b=document.createElement('button');
+    b.type='button'; b.className='btn btn-ghost case-toggle';
+    b.innerHTML='<span>Read case</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    h.insertAdjacentElement('afterend',b);
+    c.classList.add('acc'); setCase(c,false);
+    b.addEventListener('click',function(){openCase(c,!c.classList.contains('open'))});
+    h.addEventListener('click',function(){if(accMq.matches)openCase(c,!c.classList.contains('open'))});
+  });
+  function openFromHash(hash){
+    var t=hash&&hash.length>1&&document.getElementById(hash.slice(1));
+    if(t&&t.classList.contains('acc'))openCase(t,true);
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#case-"]');
+    if(a)openFromHash(a.getAttribute('href'));
+  });
+  openFromHash(location.hash);
 
   // Reveal on scroll
   var rObs=new IntersectionObserver(function(es){
