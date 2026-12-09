@@ -140,7 +140,16 @@ a.lg:hover img{filter:none;opacity:1}
 .case-tag{display:inline-flex;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--deep-indigo);background:var(--lavender);border-radius:var(--r-sm);padding:4px 9px;margin-bottom:16px}
 .case h3{font-family:var(--serif);font-size:clamp(24px,2.8vw,32px);font-weight:500;letter-spacing:-.025em;line-height:1.15;color:var(--ink);margin-bottom:10px;max-width:30ch}
 .case .tagline{color:var(--slate);font-size:16px;margin-bottom:22px;max-width:var(--measure)}
-.case-toggle{display:none}
+.acc h3,.acc h4{cursor:pointer}
+.case.acc:not(.open)>:not(.idx):not(.case-tag):not(h3):not(.case-toggle){display:none}
+.case.acc .case-toggle{margin:6px 0 0;padding:8px 16px}
+.case.acc.open .case-toggle{margin:4px 0 20px}
+.mini.acc:not(.open)>:not(h4):not(.role):not(.case-toggle){display:none}
+.mini.acc .case-toggle{margin:0;padding:6px 14px;font-size:13px}
+.mini.acc.open .case-toggle{margin:0 0 14px}
+.case-toggle svg{transition:transform .2s}
+.acc.open .case-toggle svg{transform:rotate(180deg)}
+.grid2 .acc:not(.open),.earlier .acc:not(.open){align-self:start}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;padding-bottom:26px;border-bottom:1px solid var(--cloud)}
 .meta span{font-size:12.5px;color:var(--charcoal);background:var(--fog);border:1px solid var(--mist);padding:5px 10px;border-radius:var(--r-sm)}
 .meta b{color:var(--steel);font-weight:500}
@@ -313,16 +322,6 @@ footer a:hover{text-decoration:underline}
   .case{padding:26px;border-radius:var(--r-lg)}
   .case::after{width:150px;height:150px;right:-24px;bottom:-28px}
   .case .idx{top:22px;right:22px}
-  .case.acc:not(.open)>:not(.idx):not(.case-tag):not(h3):not(.case-toggle){display:none}
-  .case.acc h3{cursor:pointer}
-  .case.acc .case-toggle{display:inline-flex;margin:6px 0 0;padding:8px 16px}
-  .mini.acc:not(.open)>:not(h4):not(.role):not(.case-toggle){display:none}
-  .mini.acc h4{cursor:pointer}
-  .mini.acc .case-toggle{display:inline-flex;margin:0;padding:6px 14px;font-size:13px}
-  .mini.acc.open .case-toggle{margin:0 0 14px}
-  .case.acc.open .case-toggle{margin:4px 0 20px}
-  .case-toggle svg{transition:transform .2s}
-  .acc.open .case-toggle svg{transform:rotate(180deg)}
   section{padding:72px 0}
   header.nav{padding:8px 12px 0}
   .nav-links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--card);border:1px solid var(--mist);border-radius:var(--r-md);box-shadow:var(--shadow);padding:8px 0;align-items:stretch}
